@@ -79,11 +79,14 @@ mcp_servers/
 
 ## 🛠 Setup Instructions
 
-### 1️⃣ Clone the Repository
+### 1️⃣ Clone the Repository and start the custom MCP servers (in 3 separate terminal windows)
 
 ```bash
-git clone <your-repo-url>
-cd <repo-name>
+git clone https://github.com/E-equals-mcsquare/ai_architecture_governance_agent.git
+cd mcp_servers
+python aws_api_gateway_mcp_server/server.py
+python aws_lambda_mcp_server/server.py
+python aws_ses_mcp_server/server.py
 ```
 
 ### 2️⃣ Create Virtual Environment
