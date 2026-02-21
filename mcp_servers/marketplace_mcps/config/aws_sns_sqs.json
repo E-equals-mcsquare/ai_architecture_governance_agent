@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "awslabs.amazon-sns-sqs-mcp-server": {
+      "command": "uvx",
+      "args": ["awslabs.amazon-sns-sqs-mcp-server@latest"],
+      "env": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "ap-south-1"
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+tools:
+  # CloudWatch Metrics
+  - name: get_metric_data
+    description: >
+      Retrieves detailed CloudWatch metric data for any CloudWatch metric. Use this for general
+      CloudWatch metrics that aren't specific to Application Signals. Provides ability to query
+      any metric namespace, dimension, and statistic.
+
+  - name: get_metric_metadata
+    description: Retrieves comprehensive metadata about a specific CloudWatch metric.
+
+  - name: get_recommended_metric_alarms
+    description: >
+      Gets recommended alarms for a CloudWatch metric based on best practice, and trend,
+      seasonality and statistical analysis.
+
+  - name: analyze_metric
+    description: Analyzes CloudWatch metric data to determine trend, seasonality, and statistical properties.
+
+  # CloudWatch Alarms
+  - name: get_active_alarms
+    description: Identifies currently active CloudWatch alarms across the account.
+
+  - name: get_alarm_history
+    description: Retrieves historical state changes and patterns for a given CloudWatch alarm.
+
+  # CloudWatch Logs
+  - name: describe_log_groups
+    description: Finds metadata about CloudWatch log groups.
+
+  - name: analyze_log_group
+    description: Analyzes CloudWatch logs for anomalies, message patterns, and error patterns.
+
+  - name: execute_log_insights_query
+    description: >
+      Executes a CloudWatch Logs Insights query on CloudWatch log group(s) with specified time
+      range and query syntax. Returns a unique ID used to retrieve results.
+
+  - name: get_logs_insight_query_results
+    description: >
+      Retrieves the results of an executed CloudWatch Insights query using the query ID.
+      Used after execute_log_insights_query has been called.
+
+  - name: cancel_logs_insight_query
+    description: Cancels an in-progress CloudWatch Logs Insights query.

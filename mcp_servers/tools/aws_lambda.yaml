@@ -1,0 +1,192 @@
+tools:
+  # ── 1. Core Function Inspection ──────────────────────────────
+  - name: list_lambda_functions
+    description: Lists all Lambda functions in the account, optionally filtered by name prefix.
+
+  - name: get_lambda_function
+    description: Returns full details of a Lambda function including code location and configuration.
+
+  - name: get_lambda_configuration
+    description: Returns the full function configuration without code details.
+
+  - name: get_lambda_code_location
+    description: Returns the pre-signed S3 URL to download the Lambda deployment package.
+
+  - name: list_lambda_versions
+    description: Lists all published versions of a Lambda function.
+
+  - name: list_lambda_aliases
+    description: Lists all aliases for a Lambda function.
+
+  - name: get_lambda_alias
+    description: Returns details of a specific Lambda alias including routing configuration.
+
+  - name: get_lambda_version_details
+    description: Returns configuration details of a specific published Lambda version.
+
+  - name: invoke_lambda
+    description: Synchronously invokes a Lambda function and returns the response payload.
+
+  - name: invoke_lambda_async
+    description: Asynchronously invokes a Lambda function (Event invocation type). Returns status only.
+
+  # ── 2. Event Source & Trigger Tools ──────────────────────────
+  - name: list_lambda_event_source_mappings
+    description: Lists all event source mappings (SQS, DynamoDB Streams, Kinesis, etc.) for a function.
+
+  - name: get_event_source_mapping
+    description: Returns full details of a specific event source mapping by UUID.
+
+  - name: detect_lambda_trigger_types
+    description: >
+      Identifies all trigger types attached to a Lambda function by inspecting event source
+      mappings and the resource-based policy (SQS, DynamoDB, Kinesis, S3, SNS, API Gateway, EventBridge).
+
+  - name: check_lambda_api_gateway_integration
+    description: Checks if a Lambda function is integrated with API Gateway by inspecting its resource-based policy.
+
+  # ── 3. IAM & Security Tools ───────────────────────────────────
+  - name: get_lambda_execution_role
+    description: Returns the IAM execution role ARN and its attached and inline policies for a Lambda function.
+
+  - name: analyze_lambda_role_risk
+    description: >
+      Analyzes the Lambda execution role for governance risks such as AdministratorAccess,
+      PowerUser access, inline policies, and wildcard actions or resources.
+
+  - name: get_lambda_resource_policy
+    description: Returns the resource-based policy (permissions policy) attached to a Lambda function.
+
+  - name: detect_public_lambda_access
+    description: 'Detects if the Lambda function''s resource policy allows public access (Principal: "*").'
+
+  - name: list_lambda_permissions
+    description: Lists all permission statements in the Lambda resource-based policy.
+
+  - name: detect_cross_account_invocation
+    description: Detects cross-account principals in the Lambda resource-based policy.
+
+  # ── 4. Concurrency & Scaling Tools ───────────────────────────
+  - name: get_lambda_reserved_concurrency
+    description: Returns the reserved concurrency setting for a Lambda function.
+
+  - name: list_provisioned_concurrency_configs
+    description: Lists all provisioned concurrency configurations for a Lambda function.
+
+  - name: get_provisioned_concurrency_config
+    description: Returns the provisioned concurrency configuration for a specific alias or version.
+
+  - name: detect_no_concurrency_limit
+    description: Detects if a Lambda function has no reserved concurrency limit set (unbounded scaling risk).
+
+  - name: detect_throttle_risk
+    description: Evaluates throttle risk by checking reserved concurrency vs recent throttle metrics from CloudWatch.
+
+  # ── 5. DLQ & Error Handling Tools ────────────────────────────
+  - name: get_lambda_dlq_config
+    description: Returns the Dead Letter Queue (DLQ) configuration for a Lambda function.
+
+  - name: detect_missing_dlq
+    description: Detects if a Lambda function is missing a Dead Letter Queue configuration.
+
+  - name: validate_dlq_target
+    description: Validates that the DLQ target ARN is a reachable SQS queue or SNS topic.
+
+  - name: get_async_invocation_config
+    description: Returns the async invocation configuration including retry attempts and failure destinations.
+
+  - name: detect_excessive_retries
+    description: 'Detects if the async invocation retry setting is at the maximum (2), which may cause long delays.'
+
+  - name: detect_no_failure_destination
+    description: Detects if a Lambda function has no OnFailure destination configured for async invocations.
+
+  # ── 6. Environment & Runtime Tools ───────────────────────────
+  - name: get_lambda_environment_variables
+    description: Returns environment variable keys for a Lambda function (values redacted for security).
+
+  - name: detect_secrets_in_env
+    description: Scans environment variable keys and values for patterns suggesting embedded secrets.
+
+  - name: detect_plaintext_credentials
+    description: Detects AWS Access Key IDs or other credential patterns directly in environment variable values.
+
+  - name: get_lambda_runtime_info
+    description: Returns the runtime, handler, architecture, and package type of a Lambda function.
+
+  - name: detect_deprecated_runtime
+    description: Detects if a Lambda function is using a deprecated or end-of-life runtime.
+
+  - name: detect_arm_vs_x86
+    description: Returns the processor architecture of the Lambda function (arm64 or x86_64).
+
+  - name: check_architecture_cost_optimization
+    description: Checks if the Lambda function could benefit from switching to arm64 (Graviton2) for cost savings.
+
+  # ── 7. Networking Tools (VPC) ─────────────────────────────────
+  - name: get_lambda_vpc_config
+    description: Returns the VPC configuration of a Lambda function including subnet and security group IDs.
+
+  - name: detect_lambda_in_public_subnet
+    description: Detects if a Lambda function is deployed in a public subnet (has route to Internet Gateway).
+
+  - name: detect_missing_nat_gateway_dependency
+    description: Detects if a VPC-attached Lambda function lacks a NAT Gateway for outbound internet access.
+
+  # ── 8. Observability & CloudWatch Tools ──────────────────────
+  - name: get_lambda_error_rate
+    description: Returns the error rate (errors / invocations) for a Lambda function over the specified time window.
+
+  - name: get_lambda_throttle_count
+    description: Returns the total throttle count for a Lambda function over the specified time window.
+
+  - name: get_lambda_duration_percentiles
+    description: Returns p50, p90, and p99 duration statistics for a Lambda function.
+
+  - name: get_lambda_invocation_count
+    description: Returns the total invocation count for a Lambda function over the specified time window.
+
+  - name: get_lambda_dlq_message_count
+    description: Returns the approximate number of messages currently in the Lambda's configured DLQ.
+
+  - name: check_log_retention_policy
+    description: Returns the CloudWatch Logs retention policy for the Lambda function's log group.
+
+  - name: detect_no_log_retention
+    description: Detects if the Lambda log group has no retention policy set (logs retained indefinitely).
+
+  - name: detect_excessive_log_storage
+    description: 'Detects if the Lambda log group exceeds a storage threshold (default: 10 GB).'
+
+  # ── 9. Tagging & Governance Hygiene ──────────────────────────
+  - name: list_lambda_tags
+    description: Returns all tags applied to a Lambda function.
+
+  - name: detect_missing_mandatory_tags
+    description: 'Detects missing mandatory governance tags on a Lambda function (Environment, Owner, CostCenter, Project).'
+
+  - name: validate_tag_policy
+    description: Validates a Lambda function's tags against a required tag set (defaults to mandatory governance tags).
+
+  # ── 10. Code Integrity & Drift Tools ─────────────────────────
+  - name: get_lambda_code_signing_config
+    description: Returns the code signing configuration attached to a Lambda function.
+
+  - name: detect_unsigned_code
+    description: Detects if a Lambda function has no code signing configuration (unsigned deployments allowed).
+
+  - name: get_lambda_last_modified
+    description: Returns when the Lambda function was last modified.
+
+  - name: detect_stale_lambda
+    description: 'Detects if a Lambda function has not been modified in more than the specified number of days (default: 180).'
+
+  # ── 11. SnapStart & Performance Optimization ──────────────────
+  - name: get_lambda_snapstart_config
+    description: Returns the SnapStart configuration of a Lambda function (Java runtimes only).
+
+  - name: detect_snapstart_enabled
+    description: Detects whether SnapStart is enabled on a Lambda function.
+
+  - name: recommend_snapstart
+    description: Recommends enabling SnapStart for eligible Java Lambda functions to reduce cold start latency.

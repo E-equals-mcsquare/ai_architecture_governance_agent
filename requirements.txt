@@ -1,0 +1,17 @@
+# ── Agent ───────────────────────────────
+langchain 
+langchain-openai 
+langchain-community 
+langchain-mcp-adapters
+
+# ── MCP Server Framework ──────────────────────────────────────
+mcp[cli]>=1.6.0                # Model Context Protocol SDK (provides FastMCP)
+pydantic>=2.0.0                # Data validation — used internally by FastMCP
+fastmcp>=0.1.0                   # FastMCP server framework (auto-installed with mcp[cli])
+
+# ── AWS SDK ───────────────────────────────────────────────────
+boto3>=1.38.0                  # AWS SDK for Python (Lambda, API GW, SES, IAM, CW, etc.)
+botocore>=1.38.0               # Core AWS SDK library (auto-installed with boto3)
+
+# ── Utilities ─────────────────────────────────────────────────
+python-dotenv>=1.0.0           # Load environment variables from .env files

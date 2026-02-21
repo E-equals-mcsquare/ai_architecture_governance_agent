@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "well-architected-security-mcp-server": {
+      "command": "uvx",
+      "args": ["--from", "awslabs.well-architected-security-mcp-server", "well-architected-security-mcp-server"],
+      "env": {
+        "AWS_PROFILE": "default", 
+        "AWS_REGION": "ap-south-1", 
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    }
+  }
+}

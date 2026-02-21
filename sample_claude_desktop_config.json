@@ -1,0 +1,102 @@
+{
+  "mcpServers": {
+    "aws-api-gateway": {
+      "command": "/Users/<your-username>/Documents/AI_Governance_Agent/Code/.venv/bin/python",
+      "args": [
+        "/Users/<your-username>/Documents/AI_Governance_Agent/Code/mcp_servers/custom_mcps/aws_api_gateway_mcp_server/server.py"
+      ],
+      "env": {
+        "AWS_PROFILE": "<your-profile or default>",
+        "AWS_REGION": "<your-region>"
+      }
+    },
+    "aws-lambda": {
+      "command": "/Users/<your-username>/Documents/AI_Governance_Agent/Code/.venv/bin/python",
+      "args": [
+        "/Users/<your-username>/Documents/AI_Governance_Agent/Code/mcp_servers/custom_mcps/aws_lambda_mcp_server/server.py"
+      ],
+      "env": {
+        "AWS_PROFILE": "<your-profile or default>",
+        "AWS_REGION": "<your-region>"
+      }
+    },
+    "aws-ses": {
+      "command": "/Users/<your-username>/Documents/AI_Governance_Agent/Code/.venv/bin/python",
+      "args": [
+        "/Users/<your-username>/Documents/AI_Governance_Agent/Code/mcp_servers/custom_mcps/aws_ses_mcp_server/server.py"
+      ],
+      "env": {
+        "AWS_PROFILE": "<your-profile or default>",
+        "AWS_REGION": "<your-region>"
+      }
+    },
+    "awslabs.cfn-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.cfn-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "<your-profile or default>",
+        "AWS_REGION": "<your-region>"
+      }
+    },
+    "awslabs.cloudwatch-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.cloudwatch-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "<your-profile or default>",
+        "AWS_REGION": "<your-region>",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "awslabs.dynamodb-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.dynamodb-mcp-server@latest"
+      ],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "awslabs.iam-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.iam-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "<your-profile or default>",
+        "AWS_REGION": "<your-region>",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "awslabs.amazon-sns-sqs-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.amazon-sns-sqs-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "<your-profile or default>",
+        "AWS_REGION": "<your-region>"
+      }
+    },
+    "well-architected-security-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "awslabs.well-architected-security-mcp-server",
+        "well-architected-security-mcp-server"
+      ],
+      "env": {
+        "AWS_PROFILE": "<your-profile or default>",
+        "AWS_REGION": "<your-region>",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    }
+  },
+  "preferences": {
+    "coworkScheduledTasksEnabled": false,
+    "sidebarMode": "chat"
+  }
+}

@@ -1,0 +1,224 @@
+tools:
+  # ── 1. Core API Discovery — REST APIs (v1) ────────────────────
+  - name: list_rest_apis
+    description: Lists all REST APIs in the account.
+
+  - name: get_rest_api
+    description: Returns full details of a specific REST API.
+
+  - name: get_resources
+    description: Lists all resources (paths) defined in a REST API.
+
+  - name: get_resource
+    description: Returns details of a specific resource within a REST API.
+
+  - name: get_method
+    description: Returns the method configuration including authorization and request parameters.
+
+  - name: get_integration
+    description: Returns the integration configuration for a specific REST API method.
+
+  - name: get_stages
+    description: Lists all stages for a REST API.
+
+  - name: get_stage
+    description: Returns full configuration of a specific REST API stage.
+
+  - name: get_deployments
+    description: Lists all deployments for a REST API.
+
+  - name: get_authorizers
+    description: Lists all authorizers configured on a REST API.
+
+  - name: get_gateway_responses
+    description: Returns all customized gateway responses for a REST API.
+
+  # ── 1. Core API Discovery — HTTP / WebSocket APIs (v2) ────────
+  - name: list_http_apis
+    description: Lists all HTTP and WebSocket APIs (API Gateway v2).
+
+  - name: get_api
+    description: Returns full details of an HTTP or WebSocket API (v2).
+
+  - name: get_routes
+    description: Lists all routes defined in an HTTP or WebSocket API.
+
+  - name: get_route
+    description: Returns full details of a specific route in an HTTP or WebSocket API.
+
+  - name: get_integrations
+    description: Lists all integrations configured for an HTTP or WebSocket API.
+
+  - name: get_v2_integration
+    description: Returns full details of a specific integration in an HTTP or WebSocket API.
+
+  - name: get_v2_stages
+    description: Lists all stages for an HTTP or WebSocket API.
+
+  - name: get_v2_stage
+    description: Returns full configuration of a specific HTTP or WebSocket API stage.
+
+  - name: get_v2_authorizers
+    description: Lists all authorizers configured on an HTTP or WebSocket API.
+
+  # ── 2. Endpoint Exposure & Security Tools ─────────────────────
+  - name: detect_public_api
+    description: Detects if a REST API is publicly accessible based on its endpoint type and resource policy.
+
+  - name: get_api_endpoint_type
+    description: 'Returns the endpoint type of a REST API: EDGE, REGIONAL, or PRIVATE.'
+
+  - name: check_vpc_link_usage
+    description: Checks if any integrations in a REST API use VPC Links for private backend connectivity.
+
+  - name: get_api_authorizers
+    description: Returns all authorizers configured on a REST API with their types and URIs.
+
+  - name: detect_missing_authorization
+    description: Scans all methods in a REST API and detects routes with no authorization configured.
+
+  - name: detect_lambda_authorizer_usage
+    description: Detects if a REST API uses Lambda authorizers (TOKEN or REQUEST type).
+
+  - name: detect_cognito_authorizer_usage
+    description: Detects if a REST API uses Amazon Cognito User Pool authorizers.
+
+  - name: detect_no_auth_on_methods
+    description: Returns a flat list of all REST API methods that have authorizationType set to NONE.
+
+  - name: check_method_auth_settings
+    description: Returns the authorization type, authorizer ID, and API key requirement for a specific method.
+
+  - name: detect_iam_auth_only
+    description: Detects if all methods in a REST API are protected exclusively by IAM authorization.
+
+  - name: detect_resource_policy
+    description: Detects whether a REST API has a resource policy attached.
+
+  - name: get_api_resource_policy
+    description: Returns the parsed resource policy of a REST API.
+
+  - name: detect_open_resource_policy
+    description: 'Detects if the REST API resource policy allows access from any principal (Principal: "*").'
+
+  # ── 3. Throttling & Rate Limiting Tools ───────────────────────
+  - name: get_stage_throttling_settings
+    description: Returns the throttling burst and rate limits configured on a REST API stage.
+
+  - name: get_usage_plans
+    description: Lists all usage plans configured in API Gateway.
+
+  - name: get_usage_plan_keys
+    description: Lists all API keys associated with a usage plan.
+
+  - name: detect_no_rate_limiting
+    description: 'Detects if a REST API stage has no rate limiting configured; flags abuse and cost risk.'
+
+  - name: detect_no_burst_limits
+    description: Detects if a REST API stage has no burst limit configured.
+
+  # ── 4. Logging & Observability Tools ─────────────────────────
+  - name: check_access_logging_enabled
+    description: Checks if access logging is enabled on a REST API stage.
+
+  - name: check_execution_logging_enabled
+    description: Checks if execution logging (request/response logging) is enabled on a REST API stage.
+
+  - name: get_log_level
+    description: 'Returns the logging level (OFF, ERROR, INFO) for a REST API stage.'
+
+  - name: check_metrics_enabled
+    description: Checks if detailed CloudWatch metrics are enabled for a REST API stage.
+
+  - name: detect_no_log_retention
+    description: Checks if the API Gateway access log group has no retention policy set.
+
+  # ── 5. Integration-Level Inspection Tools ─────────────────────
+  - name: get_api_integrations
+    description: Returns all integrations across all resources and methods in a REST API.
+
+  - name: detect_lambda_proxy_integration
+    description: Detects all methods using AWS_PROXY (Lambda proxy) integration type.
+
+  - name: detect_http_integration
+    description: Detects all methods using HTTP or HTTP_PROXY integration (direct HTTP backend calls).
+
+  - name: detect_mock_integration
+    description: Detects all methods using MOCK integration (returns static responses without a backend).
+
+  - name: detect_private_vpc_integration
+    description: Detects all methods using VPC_LINK connection type for private backend integration.
+
+  - name: detect_unsecured_http_backend
+    description: Detects integrations that call HTTP (not HTTPS) backend URIs.
+
+  - name: check_integration_timeout
+    description: Returns the integration timeout for every method and flags those at the maximum (29s).
+
+  - name: detect_missing_request_validation
+    description: Detects methods that have no request validator configured.
+
+  # ── 6. CORS Governance Tools ──────────────────────────────────
+  - name: check_cors_configuration
+    description: Returns CORS configuration for an HTTP API (v2) or detects OPTIONS methods in a REST API.
+
+  - name: detect_wildcard_cors
+    description: Detects if an HTTP API has wildcard CORS origins configured (Allow-Origin *).
+
+  - name: detect_insecure_cors_headers
+    description: Detects overly permissive CORS headers (wildcard methods or exposed headers) in an HTTP API.
+
+  # ── 7. Deployment & Stage Governance ─────────────────────────
+  - name: check_auto_deploy_enabled
+    description: Checks if auto-deploy is enabled on any stage of an HTTP or WebSocket API (v2).
+
+  - name: detect_no_stage_variables
+    description: Detects if a REST API stage has no stage variables configured.
+
+  - name: check_multiple_stages
+    description: Checks how many stages are deployed for a REST API and lists them.
+
+  - name: detect_prod_stage_misconfig
+    description: 'Checks the production stage for common misconfigurations: missing throttling, logging off, tracing disabled.'
+
+  - name: check_canary_deployment_config
+    description: Returns the canary deployment configuration for a REST API stage.
+
+  # ── 8. WAF & Edge Protection Tools ───────────────────────────
+  - name: detect_waf_association
+    description: Detects if a WAF Web ACL is associated with an API Gateway stage ARN.
+
+  - name: check_waf_rules
+    description: Returns the rules configured in a WAF Web ACL by ARN.
+
+  - name: detect_no_waf_on_public_api
+    description: Detects if a public-facing REST API stage has no WAF Web ACL associated.
+
+  # ── 9. Custom Domain Governance ───────────────────────────────
+  - name: list_custom_domain_names
+    description: Lists all custom domain names configured in API Gateway.
+
+  - name: get_domain_name
+    description: Returns full configuration of a specific custom domain name.
+
+  - name: detect_tls_version
+    description: Detects the TLS security policy on a custom domain and flags TLS 1.0 usage.
+
+  - name: check_certificate_expiry
+    description: Checks the ACM certificate expiry for a custom domain and flags certificates expiring within 30 days.
+
+  - name: detect_no_custom_domain
+    description: Detects if an API stage has no custom domain mapping (using default execute-api endpoint).
+
+  - name: detect_multiple_base_path_mappings
+    description: Returns all base path mappings for a custom domain and flags if multiple APIs are mapped.
+
+  # ── 10. Quotas & Limits ───────────────────────────────────────
+  - name: get_account_settings
+    description: Returns API Gateway account-level settings including CloudWatch role ARN and throttling limits.
+
+  - name: detect_low_quota
+    description: 'Detects if a usage plan has a monthly quota below the specified threshold (default: 1000 requests/month).'
+
+  - name: detect_no_usage_plan
+    description: Detects if an API stage is not associated with any usage plan.

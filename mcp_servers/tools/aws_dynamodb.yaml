@@ -1,0 +1,53 @@
+tools:
+  - name: dynamodb_data_modeling
+    description: >
+      Retrieves the complete DynamoDB Data Modeling Expert prompt with enterprise-level
+      design patterns, cost optimization strategies, and multi-table design philosophy.
+      Guides through requirements gathering, access pattern analysis, and schema design.
+    example: "Design a data model for my e-commerce application using the DynamoDB data modeling MCP server"
+
+  - name: dynamodb_data_model_validation
+    description: >
+      Validates your DynamoDB data model by loading dynamodb_data_model.json, setting up
+      DynamoDB Local, creating tables with test data, and executing all defined access patterns.
+      Saves detailed validation results to dynamodb_model_validation.json.
+    example: "Validate my DynamoDB data model"
+
+  - name: source_db_analyzer
+    description: >
+      Analyzes existing MySQL databases to extract schema structure, access patterns from
+      Performance Schema, and generates timestamped analysis files for use with
+      dynamodb_data_modeling. Supports both RDS Data API-based access and connection-based access.
+    example: "Analyze my MySQL database and help me design a DynamoDB data model"
+
+  - name: generate_resources
+    description: >
+      Generates various resources from the DynamoDB data model JSON file (dynamodb_data_model.json).
+      Currently only the cdk resource type is supported. Passing cdk as resource_type parameter
+      generates a CDK app to deploy DynamoDB tables. The CDK app reads the dynamodb_data_model.json
+      to create tables with proper configuration.
+    example: "Generate the resources to deploy my DynamoDB data model using CDK"
+
+  - name: dynamodb_data_model_schema_converter
+    description: >
+      Converts your data model (dynamodb_data_model.md) into a structured schema.json file
+      representing your DynamoDB tables, indexes, entities, fields, and access patterns.
+      This machine-readable format is used for code generation and can be extended for other
+      purposes like documentation generation or infrastructure provisioning. Automatically
+      validates the schema with up to 8 iterations to ensure correctness.
+    example: "Convert my data model to schema.json for code generation"
+
+  - name: dynamodb_data_model_schema_validator
+    description: >
+      Validates schema.json files for code generation compatibility. Checks field types,
+      operations, GSI mappings, pattern IDs, and provides detailed error messages with fix
+      suggestions. Ensures your schema is ready for the generate_data_access_layer tool.
+    example: "Validate my schema.json file at /path/to/schema.json"
+
+  - name: generate_data_access_layer
+    description: >
+      Generates type-safe Python code from schema.json including entity classes with field
+      validation, repository classes with CRUD operations, fully implemented access patterns,
+      and optional usage examples. The generated code uses Pydantic for validation and boto3
+      for DynamoDB operations.
+    example: "Generate Python code from my schema.json"

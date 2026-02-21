@@ -1,0 +1,32 @@
+tools:
+  - name: create_resource
+    description: Creates an AWS resource using the AWS Cloud Control API with a declarative approach.
+    example: "Create an S3 bucket with versioning and encryption enabled"
+
+  - name: get_resource
+    description: Gets details of a specific AWS resource using the AWS Cloud Control API.
+    example: "Get the configuration of an EC2 instance"
+
+  - name: update_resource
+    description: Updates an AWS resource using the AWS Cloud Control API with a declarative approach.
+    example: "Update an RDS instance's storage capacity"
+
+  - name: delete_resource
+    description: Deletes an AWS resource using the AWS Cloud Control API.
+    example: "Remove an unused NAT gateway"
+
+  - name: list_resources
+    description: Lists AWS resources of a specified type using AWS Cloud Control API.
+    example: "List all EC2 instances in a region"
+
+  - name: get_resource_schema_information
+    description: Get schema information for an AWS CloudFormation resource.
+    example: "Get the schema for AWS::S3::Bucket to understand all available properties"
+
+  - name: get_request_status
+    description: Get the status of a mutation that was initiated by create/update/delete resource.
+    example: "Give me the status of the last request I made"
+
+  - name: create_template
+    description: Create a CloudFormation template from created or listed resources.
+    example: "Create a YAML template for those resources"

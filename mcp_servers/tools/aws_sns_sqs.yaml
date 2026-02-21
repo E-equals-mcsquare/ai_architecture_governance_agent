@@ -1,0 +1,174 @@
+tools:
+  # ── SNS — Topic Management ────────────────────────────────────
+  - name: create_topic
+    description: >
+      Creates an SNS topic. Automatically handles FIFO configuration when the topic name
+      ends with ".fifo" and tags the resource with MCP server version metadata.
+
+  - name: delete_topic
+    description: Deletes an SNS topic. Only allowed on topics tagged by this MCP server.
+
+  - name: get_topic_attributes
+    description: Returns all attributes of an SNS topic including ARN, subscriptions count, and policy.
+
+  - name: set_topic_attributes
+    description: Sets an attribute of an SNS topic. Only allowed on topics tagged by this MCP server.
+
+  - name: list_topics
+    description: Lists all SNS topics in the account.
+
+  - name: list_tags_for_resource
+    description: Lists all tags applied to an SNS topic or other taggable SNS resource.
+
+  # ── SNS — Subscriptions ───────────────────────────────────────
+  - name: subscribe
+    description: >
+      Subscribes an endpoint (email, SQS, Lambda, HTTP, SMS, etc.) to an SNS topic.
+      Only allowed on topics tagged by this MCP server.
+
+  - name: unsubscribe
+    description: >
+      Unsubscribes an endpoint from an SNS topic. Validates that the associated topic
+      is tagged by this MCP server before proceeding.
+
+  - name: confirm_subscription
+    description: Confirms a subscription by verifying the token sent to the endpoint.
+
+  - name: get_subscription_attributes
+    description: Returns all attributes of a specific SNS subscription.
+
+  - name: list_subscriptions
+    description: Lists all SNS subscriptions in the account.
+
+  - name: list_subscriptions_by_topic
+    description: Lists all subscriptions for a specific SNS topic.
+
+  # ── SNS — Publishing ──────────────────────────────────────────
+  - name: publish
+    description: >
+      Publishes a message to an SNS topic or directly to a phone number or endpoint.
+      Only allowed on topics tagged by this MCP server.
+
+  - name: publish_batch
+    description: >
+      Publishes up to 10 messages in a single batch to an SNS topic.
+      Only allowed on topics tagged by this MCP server.
+
+  # ── SNS — Permissions ─────────────────────────────────────────
+  - name: add_sns_permission
+    description: Adds a statement to an SNS topic's access control policy.
+
+  - name: put_data_protection_policy
+    description: Attaches a data protection policy to an SNS topic to redact or block sensitive data.
+
+  - name: get_data_protection_policy
+    description: Returns the data protection policy attached to an SNS topic.
+
+  # ── SNS — Phone Number & SMS ──────────────────────────────────
+  - name: check_if_phone_number_is_opted_out
+    description: Checks whether a phone number is opted out of receiving SNS SMS messages.
+
+  - name: opt_in_phone_number
+    description: Opts in a phone number that has previously opted out of receiving SNS SMS messages.
+
+  - name: list_phone_numbers_opted_out
+    description: Lists phone numbers that are opted out of receiving SNS SMS messages.
+
+  - name: get_sms_sandbox_account_status
+    description: Returns whether the account is in the SMS sandbox and the verified destination phone numbers.
+
+  - name: verify_sms_sandbox_phone_number
+    description: Verifies a phone number destination in the SNS SMS sandbox.
+
+  - name: list_origination_numbers
+    description: Lists the origination phone numbers (10DLC, toll-free, short codes) in the account.
+
+  # ── SNS — Platform Applications & Endpoints ───────────────────
+  - name: get_endpoint_attributes
+    description: Returns attributes of a specific SNS platform endpoint (e.g., device push token).
+
+  - name: get_platform_application_attributes
+    description: Returns attributes of a platform application (e.g., Firebase, APNs credentials).
+
+  - name: list_platform_applications
+    description: Lists all platform applications registered in the account for mobile push notifications.
+
+  - name: list_endpoints_by_platform_application
+    description: Lists all endpoints registered under a specific platform application.
+
+  # ── SQS — Queue Management ────────────────────────────────────
+  - name: create_queue
+    description: >
+      Creates an SQS queue. Automatically applies FIFO-specific attributes when the queue name
+      ends with ".fifo" and tags the resource with MCP server version metadata.
+
+  - name: delete_queue
+    description: Deletes an SQS queue. Only allowed on queues tagged by this MCP server.
+
+  - name: get_queue_attributes
+    description: Returns attributes of an SQS queue including ARN, URL, message counts, and policy.
+
+  - name: set_queue_attributes
+    description: Sets attributes on an SQS queue. Only allowed on queues tagged by this MCP server.
+
+  - name: get_queue_url
+    description: Returns the URL of an existing SQS queue given its name.
+
+  - name: list_queues
+    description: Lists all SQS queue URLs in the account, optionally filtered by name prefix.
+
+  - name: list_queue_tags
+    description: Lists all tags applied to an SQS queue.
+
+  - name: purge_queue
+    description: Deletes all messages from an SQS queue without deleting the queue itself.
+
+  # ── SQS — Messaging ───────────────────────────────────────────
+  - name: send_message
+    description: >
+      Sends a single message to an SQS queue.
+      Only allowed on queues tagged by this MCP server.
+
+  - name: send_message_batch
+    description: >
+      Sends up to 10 messages in a single batch to an SQS queue.
+      Only allowed on queues tagged by this MCP server.
+
+  - name: receive_message
+    description: >
+      Retrieves one or more messages from an SQS queue.
+      Only allowed on queues tagged by this MCP server.
+
+  - name: delete_message
+    description: >
+      Deletes a message from an SQS queue using its receipt handle.
+      Only allowed on queues tagged by this MCP server.
+
+  - name: delete_message_batch
+    description: Deletes up to 10 messages in a single batch from an SQS queue.
+
+  - name: change_message_visibility
+    description: Changes the visibility timeout of a specific message in an SQS queue.
+
+  - name: change_message_visibility_batch
+    description: Changes the visibility timeout for up to 10 messages in a single batch.
+
+  # ── SQS — Dead Letter Queue & Message Move ────────────────────
+  - name: list_dead_letter_source_queues
+    description: Lists the queues that have a redrive policy pointing to the specified dead letter queue.
+
+  - name: start_message_move_task
+    description: Starts a message move task to redrive messages from a dead letter queue back to a source queue.
+
+  - name: cancel_message_move_task
+    description: Cancels an in-progress message move task.
+
+  - name: list_message_move_tasks
+    description: Lists ongoing and recent message move tasks for a specified source queue.
+
+  # ── SQS — Permissions ─────────────────────────────────────────
+  - name: add_sqs_permission
+    description: Adds a permission statement to an SQS queue's access control policy.
+
+  - name: remove_sqs_permission
+    description: Removes a permission statement from an SQS queue's access control policy.

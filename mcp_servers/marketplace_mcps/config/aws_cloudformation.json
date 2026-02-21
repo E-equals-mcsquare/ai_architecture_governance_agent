@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "awslabs.cfn-mcp-server": {
+      "command": "uvx",
+      "args": [
+        "awslabs.cfn-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "ap-south-1"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

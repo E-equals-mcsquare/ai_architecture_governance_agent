@@ -1,0 +1,62 @@
+tools:
+  - name: get_file_contents
+    description: >
+      Retrieves the contents of a file or directory from a GitHub repository.
+      Returns file content (decoded from base64) along with metadata such as
+      path, size, SHA, and download URL. For directories, returns a list of
+      entries instead of file content.
+    parameters:
+      - name: owner
+        required: true
+        description: The GitHub username or organization that owns the repository.
+      - name: repo
+        required: true
+        description: The name of the repository.
+      - name: path
+        required: true
+        description: The path to the file or directory within the repository.
+      - name: branch
+        required: false
+        description: 'The branch, tag, or commit SHA to retrieve the file from (default: repository default branch).'
+
+  - name: issue_read
+    description: >
+      Reads the details of a specific GitHub issue, including its title, body,
+      state, labels, assignees, comments count, and associated metadata.
+    parameters:
+      - name: owner
+        required: true
+        description: The GitHub username or organization that owns the repository.
+      - name: repo
+        required: true
+        description: The name of the repository.
+      - name: issue_number
+        required: true
+        description: The number of the issue to retrieve.
+
+  - name: create_pull_request
+    description: >
+      Creates a new pull request in a GitHub repository. Requires a head branch
+      with commits that differ from the base branch.
+    parameters:
+      - name: owner
+        required: true
+        description: The GitHub username or organization that owns the repository.
+      - name: repo
+        required: true
+        description: The name of the repository.
+      - name: title
+        required: true
+        description: The title of the pull request.
+      - name: body
+        required: false
+        description: The description body of the pull request (supports Markdown).
+      - name: head
+        required: true
+        description: The name of the branch containing the changes to merge.
+      - name: base
+        required: true
+        description: The name of the branch to merge the changes into.
+      - name: draft
+        required: false
+        description: 'Whether to create the pull request as a draft (default: false).'

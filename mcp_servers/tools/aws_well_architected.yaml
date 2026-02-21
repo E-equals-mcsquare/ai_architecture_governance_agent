@@ -1,0 +1,47 @@
+tools:
+  - name: CheckSecurityServices
+    description: >
+      Verifies if selected AWS security services are enabled in the specified region and account,
+      providing a comprehensive overview of security posture across multiple services in a single call.
+    examples:
+      - "Monitor the operational status of AWS security services across my account"
+      - "Monitor which security services are active across regions"
+
+  - name: GetSecurityFindings
+    description: >
+      Retrieves security findings from AWS security services including GuardDuty, Security Hub,
+      Inspector, IAM Access Analyzer, Trusted Advisor, and Macie, with optional severity filtering.
+    examples:
+      - "Show me current security findings that require operational attention"
+      - "Generate an operational security report against the Well-Architected Security Pillar"
+
+  - name: GetStoredSecurityContext
+    description: >
+      Accesses security service status data stored by CheckSecurityServices without making
+      additional AWS API calls, useful for referencing results in subsequent workflow steps.
+    examples:
+      - "Compare current security operations metrics with last month's operational baseline"
+
+  - name: CheckStorageEncryption
+    description: >
+      Identifies storage resources and verifies proper encryption configuration for data protection
+      at rest across services like S3, EBS, RDS, DynamoDB, EFS, and ElastiCache.
+    examples:
+      - "Monitor encryption compliance across my S3 buckets for operational reporting"
+      - "Monitor which resources are not compliant with operational security standards"
+
+  - name: ListServicesInRegion
+    description: >
+      Discovers which AWS services are actively being used in a specified region by identifying
+      resources through Resource Explorer or direct API calls.
+    examples:
+      - "Provide an operational inventory of all resources in my AWS account"
+      - "List all EC2 instances across regions for security operations review"
+
+  - name: CheckNetworkSecurity
+    description: >
+      Examines network resources for proper in-transit data protection configuration across
+      ELB, VPC, API Gateway, and CloudFront services.
+    examples:
+      - "Verify network encryption compliance for operational security standards"
+      - "Analyze operational security posture against Well-Architected best practices"

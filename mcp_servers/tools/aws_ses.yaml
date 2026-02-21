@@ -1,0 +1,121 @@
+tools:
+  # ── 1. Core SES Discovery ─────────────────────────────────────
+  - name: get_ses_account_details
+    description: >
+      Returns account-level SES details: production access status, sending enabled flag,
+      reputation metrics, and dedicated IP auto-warmup status.
+
+  - name: list_ses_email_identities
+    description: Lists all email identities (email addresses and domains) configured in SES.
+
+  - name: get_ses_email_identity
+    description: Returns full details of a specific SES email identity including DKIM, MAIL FROM, and configuration set.
+
+  - name: get_ses_domain_identity
+    description: Returns verification and DKIM details specifically for a domain-type SES identity.
+
+  # ── 2. Identity Verification & Security ───────────────────────
+  - name: check_identity_verified
+    description: Checks whether a specific SES identity (email or domain) has been verified.
+
+  - name: detect_unverified_domain
+    description: Scans all SES domain identities and returns those that are not verified.
+
+  - name: detect_unverified_email
+    description: Scans all SES email address identities and returns those that are not verified.
+
+  - name: check_dkim_enabled
+    description: Checks whether DKIM signing is enabled for an SES identity.
+
+  - name: check_dkim_signing_status
+    description: 'Returns the DKIM signing status (SUCCESS, FAILED, PENDING, NOT_STARTED, TEMPORARY_FAILURE) for an SES identity.'
+
+  - name: detect_dkim_misconfiguration
+    description: Scans all SES identities and returns those where DKIM is disabled or not in SUCCESS status.
+
+  - name: check_spf_records_present
+    description: Checks whether a custom MAIL FROM domain is configured for SPF alignment on an SES domain identity.
+
+  - name: detect_easy_dkim_usage
+    description: Detects whether an SES identity uses Easy DKIM (AWS-managed) for signing.
+
+  - name: detect_custom_dkim_key
+    description: Detects whether an SES identity uses a customer-managed (BYO DKIM) private key for signing.
+
+  # ── 3. Sending Limits & Quota ─────────────────────────────────
+  - name: get_ses_sending_quota
+    description: >
+      Returns the account SES sending quota: max 24-hour send limit, max send rate per second,
+      emails sent in the last 24 hours, and current utilization percentage.
+
+  - name: detect_ses_sandbox_mode
+    description: Detects whether the SES account is still in sandbox mode (production access not granted).
+
+  # ── 4. Configuration Sets & Event Destinations ────────────────
+  - name: list_configuration_sets
+    description: Lists all SES configuration sets in the account.
+
+  - name: get_configuration_set
+    description: >
+      Returns full details of a specific SES configuration set including reputation,
+      sending, tracking, delivery, and suppression options.
+
+  - name: list_configuration_set_event_destinations
+    description: Lists all event destinations configured for a specific SES configuration set.
+
+  - name: detect_missing_event_destination
+    description: Detects if a configuration set has no event destinations configured.
+
+  - name: detect_no_cloudwatch_metrics
+    description: Detects if a configuration set has no CloudWatch event destination configured.
+
+  - name: detect_no_sns_notifications
+    description: Detects if a configuration set has no SNS event destination configured for bounce and complaint notifications.
+
+  - name: list_dedicated_ip_pools
+    description: Lists all dedicated IP pools configured in the SES account.
+
+  - name: check_ip_pool_association
+    description: Checks whether a configuration set is associated with a dedicated IP pool and returns the TLS policy.
+
+  # ── 5. Reputation & Compliance ────────────────────────────────
+  - name: get_ses_reputation_options
+    description: Returns the account-level reputation monitoring options for SES.
+
+  - name: get_ses_suppression_attributes
+    description: Returns the account-level suppression list attributes (bounce and complaint suppression settings).
+
+  - name: get_ses_suppressed_destinations
+    description: 'Returns suppressed email addresses from the SES account-level suppression list, optionally filtered by date range.'
+
+  - name: get_ses_bounce_rate
+    description: 'Returns the SES bounce rate from CloudWatch Reputation metrics over the specified time window (default: 24h).'
+
+  - name: get_ses_complaint_rate
+    description: 'Returns the SES complaint rate from CloudWatch Reputation metrics over the specified time window (default: 24h).'
+
+  - name: detect_high_bounce_rate
+    description: 'Detects if the SES bounce rate exceeds the AWS-recommended threshold of 5%. AWS may pause sending if exceeded.'
+
+  # ── 6. Eventing & Monitoring ──────────────────────────────────
+  - name: check_feedback_forwarding_enabled
+    description: Checks whether feedback forwarding (bounce and complaint notifications to the From address) is enabled for an SES identity.
+
+  - name: check_sns_feedback_topic
+    description: Checks whether SNS topics are configured for bounce, complaint, and delivery notifications on an SES identity via its configuration set.
+
+  - name: detect_missing_feedback_topic
+    description: Detects if an SES identity has no active SNS event destination configured for bounce and complaint feedback.
+
+  # ── 7. Security Hardening ─────────────────────────────────────
+  - name: detect_open_sending_identity
+    description: Returns all verified and sending-enabled SES identities that have no configuration set attached.
+
+  - name: detect_missing_dkim
+    description: Scans all SES identities and returns those where DKIM signing is completely absent or disabled.
+
+  - name: detect_no_tls_enforcement
+    description: 'Detects if a configuration set does not enforce TLS (policy is OPTIONAL instead of REQUIRE) for outbound delivery.'
+
+  - name: detect_weak_mail_from_domain_config
+    description: Detects weak MAIL FROM domain configuration that allows silent fallback on MX lookup failure.
