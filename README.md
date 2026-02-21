@@ -51,9 +51,10 @@ Claude will:
 
 ## 🔹 Why Custom MCP Servers?
 
-AWS Labs MCP servers expose raw infrastructure APIs.
+AWS Labs do not provide MCP servers for some of the required services such as API Gateway and Simple Email Service (SES).
+For Lambda, they do have an MCP server but it exposes raw infrastructure APIs.
 
-This project introduces a governance abstraction layer that:
+This project introduces 3 custom MCP servers for the above services, built using FastMCP that:
 
 - Summarizes infrastructure signals
 - Converts raw AWS responses into structured risk indicators
